@@ -1,0 +1,49 @@
+.sound {
+  position: relative;
+  display: flex;
+}
+
+.silent .toggle {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* Sits to the right of the button. Padding on the left bridges the gap so hover is not lost. */
+.panel {
+  position: absolute;
+  left: 100%;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  padding-left: 5px;
+  /* Faded rather than hidden, so the slider can still take keyboard focus */
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
+}
+
+.sound:hover .panel,
+.sound:focus-within .panel {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Touch screens cannot hover, so keep the slider showing */
+@media (hover: none) {
+  .panel {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+.panel input {
+  width: 90px;
+  height: 36px;
+  margin: 0;
+  padding: 0 10px;
+  border-radius: 5px;
+  background-color: rgba(0, 0, 0, 0.5);
+  accent-color: #fafafa;
+  cursor: pointer;
+}

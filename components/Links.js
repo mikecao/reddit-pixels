@@ -11,12 +11,15 @@ import Plus from 'assets/plus.svg';
 import Expand from 'assets/expand.svg';
 import Compress from 'assets/compress.svg';
 import Home from 'assets/home.svg';
+import SoundControl from './SoundControl';
 import styles from './Links.module.css';
 
 export default function Links({ item }) {
   const [show, setShow] = useState(true);
   const [fullscreen, setFullscreen] = useState(!!document.fullscreenElement);
-  const { id, permalink, subreddit, author, src } = item;
+  const { id, permalink, subreddit, author, src, type, hasAudio } = item;
+  // Only Reddit's own videos say whether they have sound; assume other videos might
+  const silent = hasAudio === false;
 
   const links = [
     [Message, `https://www.reddit.com/${permalink}`, 'comments'],
@@ -64,6 +67,7 @@ export default function Links({ item }) {
             <Icon icon={icon} />
           </a>
         ))}
+      {type === 'video' && <SoundControl silent={silent} />}
       <a className={classNames(styles.button, { [styles.show]: show })} onClick={handleShow}>
         <Icon icon={Plus} />
       </a>

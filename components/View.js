@@ -8,7 +8,7 @@ import { load } from 'lib/store';
 import styles from './View.module.css';
 
 export default function View({ category, path, item, items, after, loading, onChange }) {
-  const { type, src } = item;
+  const { type, src, audio } = item;
   const activeIndex = items.indexOf(item);
   const nextItem = items[activeIndex + 1];
   const handlers = useSwipeable({
@@ -45,7 +45,7 @@ export default function View({ category, path, item, items, after, loading, onCh
   return (
     <div {...handlers} className={styles.view}>
       <Header item={item} />
-      <Media type={type} src={src} />
+      <Media type={type} src={src} audio={audio} />
       <Links item={item} />
       <Counter current={activeIndex + 1} total={items.length} />
       <div className={styles.left} onClick={handlePrevious} />
