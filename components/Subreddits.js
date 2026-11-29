@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import Icon from 'components/Icon';
+import ExpandAll from 'components/ExpandAll';
 import ArrowLeft from 'assets/arrow-left.svg';
 import ArrowRight from 'assets/arrow-right.svg';
 import styles from './Subreddits.module.css';
@@ -38,13 +39,7 @@ function Branch({ category, items }) {
       <ul className={styles.tree}>
         {items.map((item, index) => (
           <li key={`${typeof item === 'string' ? item : item.category}-${index}`}>
-            {typeof item === 'string' ? (
-              <Link href={item}>
-                {item}
-              </Link>
-            ) : (
-              <Branch {...item} />
-            )}
+            {typeof item === 'string' ? <Link href={item}>{item}</Link> : <Branch {...item} />}
           </li>
         ))}
       </ul>
@@ -55,10 +50,13 @@ function Branch({ category, items }) {
 export default function Subreddits({ list }) {
   return (
     <div className={styles.container}>
-      <Link href="/">
-        <Icon icon={ArrowLeft} label="home" size={12} />
-      </Link>
-      <div className={styles.root}>
+      <div className={styles.toolbar}>
+        <Link href="/" className={styles.home}>
+          <Icon icon={ArrowLeft} label="Home" size={12} />
+        </Link>
+        <ExpandAll target="subreddit-tree" className={styles.toggle} />
+      </div>
+      <div id="subreddit-tree" className={styles.root}>
         {list.map((item, index) => (
           <Branch key={`${item.category}-${index}`} {...item} />
         ))}
