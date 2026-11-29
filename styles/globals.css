@@ -15,6 +15,28 @@ body {
 
 html {
   overflow: hidden;
+  color-scheme: dark;
+  /* Inherited, so this covers every scroll container */
+  scrollbar-color: #444 transparent;
+}
+
+/* Fallback for browsers without scrollbar-color (Safari) */
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #444;
+    border: 3px solid #000;
+    border-radius: 6px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #555;
+  }
 }
 
 body {

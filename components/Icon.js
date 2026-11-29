@@ -1,10 +1,10 @@
 import styles from './Icon.module.css';
 
-export default function Icon({ icon: Component, label }) {
+export default function Icon({ icon: Component, label, size }) {
   return (
-    <div className={styles.icon}>
-      <Component />
-      {label && <div className={styles.label}>{label}</div>}
-    </div>
+    <span className={styles.icon}>
+      <Component style={size ? { width: size, height: size } : undefined} />
+      {label && <span className={styles.label}>{label}</span>}
+    </span>
   );
 }

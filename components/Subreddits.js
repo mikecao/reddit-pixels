@@ -1,49 +1,68 @@
 import Link from 'next/link';
+import Icon from 'components/Icon';
+import ArrowLeft from 'assets/arrow-left.svg';
+import ArrowRight from 'assets/arrow-right.svg';
 import styles from './Subreddits.module.css';
 
-export default function Subreddits({ list }) {
-  const renderItems = ({ category, items }, all = [], keyPrefix = category) => {
-    const parts = [];
-    return (
-      <div key={keyPrefix} className={styles.category}>
-        <header>{category}</header>
-        <ul>
-          {items.map((item, index) => {
-            const itemKey = `${keyPrefix}-${index}`;
+function getSubreddits(items) {
+  return items.flatMap(item => (typeof item === 'string' ? [item] : getSubreddits(item.items)));
+}
 
-            if (typeof item === 'string') {
-              parts.push(item);
-              all.push(item);
-              return (
-                <li key={`${itemKey}-${item}`}>
-                  <Link href={item}>{item}</Link>
-                </li>
-              );
-            } else if (typeof item === 'object') {
-              return renderItems(item, all, itemKey);
-            }
+function getCombinedHref(items) {
+  const direct = items.filter(item => typeof item === 'string');
+  const subs = direct.length ? direct : getSubreddits(items);
 
-            return null;
-          })}
-          <p>
-            <Link
-              href={`/r/${(parts.length ? parts : all)
-                .map(part => part.toLowerCase().replace('/r/', ''))
-                .sort()
-                .join('+')}`}
-            >
-              combined →
-            </Link>
-          </p>
-        </ul>
-      </div>
-    );
-  };
+  return `/r/${subs
+    .map(sub => sub.toLowerCase().replace('/r/', ''))
+    .sort()
+    .join('+')}`;
+}
+
+function Branch({ category, items }) {
+  const count = getSubreddits(items).length;
 
   return (
+    <details className={styles.branch} open>
+      <summary className={styles.summary}>
+        <span className={styles.name}>{category}</span>
+        <span className={styles.count}>{count}</span>
+        <Link
+          href={getCombinedHref(items)}
+          className={styles.combined}
+          title={`View ${category} combined`}
+          aria-label={`View ${category} combined`}
+        >
+          <Icon icon={ArrowRight} size={14} />
+        </Link>
+      </summary>
+      <ul className={styles.tree}>
+        {items.map((item, index) => (
+          <li key={`${typeof item === 'string' ? item : item.category}-${index}`}>
+            {typeof item === 'string' ? (
+              <Link href={item}>
+                {item}
+              </Link>
+            ) : (
+              <Branch {...item} />
+            )}
+          </li>
+        ))}
+      </ul>
+    </details>
+  );
+}
+
+export default function Subreddits({ list }) {
+  return (
     <div className={styles.container}>
-      <Link href="/">← home</Link>
-      {list.map(item => renderItems(item))}
+      <Link href="/">
+        <Icon icon={ArrowLeft} label="home" size={12} />
+      </Link>
+      <div className={styles.root}>
+        {list.map((item, index) => (
+          <Branch key={`${item.category}-${index}`} {...item} />
+        ))}
+      </div>
     </div>
   );
 }

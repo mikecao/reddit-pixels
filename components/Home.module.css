@@ -15,3 +15,13 @@
 .welcome li {
   line-height: 30px;
 }
+
+.welcome a:hover {
+  text-decoration: underline;
+}
+
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}

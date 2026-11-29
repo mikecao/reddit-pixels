@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Icon from './Icon';
 import Dots from 'assets/dots.svg';
+import ArrowRight from 'assets/arrow-right.svg';
 import styles from './Home.module.css';
 
 const links = ['/r/pics', '/r/art', '/r/comics', '/r/awww'];
@@ -24,10 +25,14 @@ export default function Home() {
         ))}
       </ul>
       <p>
-        <Link href="/list">more subreddits →</Link>
+        <Link href="/list" className={styles.more}>
+          more subreddits <Icon icon={ArrowRight} size={12} />
+        </Link>
       </p>
       <p>
-        <Link href="/list/nsfw">nsfw subreddits →</Link>
+        <Link href="/list/nsfw" className={styles.more}>
+          nsfw subreddits <Icon icon={ArrowRight} size={12} />
+        </Link>
       </p>
     </div>
   );

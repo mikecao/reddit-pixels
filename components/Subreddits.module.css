@@ -1,10 +1,123 @@
 .container {
   width: 800px;
+  max-width: 100%;
   margin: 0 auto;
-  padding: 30px 0;
+  padding: 30px 20px;
+  --line: #444;
+  --row: 1.75rem;
+  --indent: 22px;
+  /* Horizontal center of the chevron, shared with the guide line below it */
+  --chevron-x: 4.5px;
 }
 
-.container header {
+.root {
+  margin-top: 20px;
+}
+
+.root > .branch + .branch {
+  margin-top: 8px;
+}
+
+.summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: var(--row);
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+
+.summary::-webkit-details-marker {
+  display: none;
+}
+
+.summary::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  margin: 0 4px 0 calc(var(--chevron-x) - 3px);
+  border-right: 1.5px solid #aaa;
+  border-bottom: 1.5px solid #aaa;
+  transform: rotate(-45deg) translate(-1.5px, -1.5px);
+  transition: transform 0.15s;
+}
+
+.branch[open] > .summary::before {
+  transform: rotate(45deg) translate(-1.5px, -1.5px);
+}
+
+.summary:hover .name {
+  color: #fff;
+}
+
+.name {
   font-weight: bold;
-  margin: 20px 0;
+}
+
+.count {
+  font-size: 0.75rem;
+  color: #888;
+  background: #1a1a1a;
+  border-radius: 8px;
+  padding: 1px 6px;
+}
+
+.tree {
+  list-style: none;
+  margin: 0;
+  /* Padding, not margin, so the parent guide line runs through the gap */
+  padding: 0 0 8px calc(var(--chevron-x) - 0.5px);
+}
+
+.tree > li {
+  position: relative;
+  padding-left: var(--indent);
+  line-height: var(--row);
+}
+
+/* Vertical guide line */
+.tree > li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-left: 1px solid var(--line);
+}
+
+/* Horizontal connector into each item */
+.tree > li::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: calc(var(--row) / 2);
+  width: calc(var(--indent) - 6px);
+  border-top: 1px solid var(--line);
+}
+
+/* Last item: one rounded corner instead of separate vertical and horizontal lines */
+.tree > li:last-child::before {
+  bottom: auto;
+  width: calc(var(--indent) - 6px);
+  height: calc(var(--row) / 2 + 1px);
+  border-bottom: 1px solid var(--line);
+  border-bottom-left-radius: 4px;
+}
+
+.tree > li:last-child::after {
+  content: none;
+}
+
+.container a:hover {
+  text-decoration: underline;
+}
+
+.combined {
+  display: inline-flex;
+  color: #888;
+}
+
+.combined:hover {
+  color: #fafafa;
 }
